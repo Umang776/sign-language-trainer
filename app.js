@@ -61,6 +61,7 @@ const refs = {
   drillBd: document.getElementById("drill-bd"),
   difficulty: document.getElementById("difficulty"),
   themeSelect: document.getElementById("theme-select"),
+  themeToggle: document.getElementById("theme-toggle"),
   performanceSelect: document.getElementById("performance-select"),
   contentSet: document.getElementById("content-set"),
   challengeDuration: document.getElementById("challenge-duration"),
@@ -602,6 +603,10 @@ function applyTheme(theme) {
   document.body.classList.remove("theme-light", "theme-high-contrast");
   if (theme === "light") document.body.classList.add("theme-light");
   if (theme === "high-contrast") document.body.classList.add("theme-high-contrast");
+  if (refs.themeToggle) {
+    refs.themeToggle.textContent = theme === "light" ? "Switch to Dark" : "Switch to Light";
+  }
+  if (refs.themeSelect.value !== theme) refs.themeSelect.value = theme;
 }
 
 function applyDualView(enabled) {
@@ -645,6 +650,10 @@ refs.difficulty.addEventListener("change", () => {
   refs.status.textContent = `Difficulty: ${refs.difficulty.value}`;
 });
 refs.themeSelect.addEventListener("change", (e) => applyTheme(e.target.value));
+refs.themeToggle?.addEventListener("click", () => {
+  const nextTheme = document.body.classList.contains("theme-light") ? "dark" : "light";
+  applyTheme(nextTheme);
+});
 refs.performanceSelect.addEventListener("change", restartCameraWithPerformance);
 refs.contentSet.addEventListener("change", (e) => switchContentSet(e.target.value));
 refs.dualViewToggle.addEventListener("change", (e) => applyDualView(e.target.checked));

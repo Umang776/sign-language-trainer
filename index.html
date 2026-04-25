@@ -9,12 +9,24 @@
 <body>
   <main class="app">
     <header class="header">
-      <h1>Sign Language Trainer</h1>
-      <p class="subtitle">Practice real hand signs with live webcam feedback.</p>
+      <div>
+        <h1>Sign Language Trainer</h1>
+        <p class="subtitle">Practice real hand signs with live webcam feedback.</p>
+      </div>
+      <button id="theme-toggle" class="btn ghost theme-toggle-btn" type="button">Switch to Light</button>
+      <div class="header-badges">
+        <span>Live Camera</span>
+        <span>Guided Drills</span>
+        <span>Challenge Mode</span>
+      </div>
     </header>
 
     <section class="panel training-layout" id="training-layout">
       <div class="video-column">
+        <div class="section-head">
+          <h2>Training Stage</h2>
+          <p>Follow the target, keep your hand in the guide, and hold steady.</p>
+        </div>
         <div class="video-wrap">
           <video id="input-video" playsinline></video>
           <canvas id="output-canvas"></canvas>
@@ -26,62 +38,79 @@
         <img id="target-preview" class="target-preview" alt="Target sign preview">
       </aside>
     </section>
-    <section class="panel">
-      <div class="controls wrap">
-        <button id="start-camera" class="btn">Start Camera</button>
-        <button id="stop-camera" class="btn danger">Stop Camera</button>
-        <button id="start-calibration" class="btn ghost">Start Calibration</button>
-        <button id="next-sign" class="btn secondary">Next Letter</button>
-        <button id="learn-mode" class="btn ghost">Learn Mode</button>
-        <button id="quiz-mode" class="btn ghost">Start Quiz</button>
-        <button id="challenge-mode" class="btn ghost">30s Challenge</button>
-        <button id="drill-ae" class="btn ghost">Drill A/E</button>
-        <button id="drill-bd" class="btn ghost">Drill B/D</button>
+    <section class="panel controls-panel">
+      <div class="section-head">
+        <h2>Control Center</h2>
+        <p>Switch modes quickly and keep sessions fun.</p>
       </div>
-      <div class="controls wrap">
-        <label class="inline-control">Difficulty
-          <select id="difficulty">
-            <option value="beginner">Beginner</option>
-            <option value="intermediate" selected>Intermediate</option>
-            <option value="advanced">Advanced</option>
-          </select>
-        </label>
-        <label class="inline-control">Theme
-          <select id="theme-select">
-            <option value="dark" selected>Dark</option>
-            <option value="light">Light</option>
-            <option value="high-contrast">High Contrast</option>
-          </select>
-        </label>
-        <label class="inline-control">Performance
-          <select id="performance-select">
-            <option value="high" selected>High Accuracy</option>
-            <option value="balanced">Balanced</option>
-            <option value="fast">Fast</option>
-          </select>
-        </label>
-        <label class="inline-control">Content Set
-          <select id="content-set">
-            <option value="asl-ae" selected>ASL A-E</option>
-            <option value="asl-az">ASL A-Z</option>
-            <option value="numbers">Numbers 0-9</option>
-            <option value="words">Basic words</option>
-          </select>
-        </label>
-        <label class="inline-control">Challenge
-          <select id="challenge-duration">
-            <option value="30" selected>30s</option>
-            <option value="60">60s</option>
-          </select>
-        </label>
-        <label class="inline-control check-control">
-          <input type="checkbox" id="dual-view-toggle" checked>
-          Dual View
-        </label>
-        <label class="inline-control check-control">
-          <input type="checkbox" id="instructor-mode-toggle">
-          Instructor Mode
-        </label>
+      <div class="controls-grid">
+        <div class="control-group">
+          <h3>Session Actions</h3>
+          <div class="controls wrap">
+            <button id="start-camera" class="btn">Start Camera</button>
+            <button id="stop-camera" class="btn danger">Stop Camera</button>
+            <button id="start-calibration" class="btn ghost">Start Calibration</button>
+            <button id="next-sign" class="btn secondary">Next Letter</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <h3>Play Modes</h3>
+          <div class="controls wrap">
+            <button id="learn-mode" class="btn ghost">Learn Mode</button>
+            <button id="quiz-mode" class="btn ghost">Start Quiz</button>
+            <button id="challenge-mode" class="btn ghost">30s Challenge</button>
+            <button id="drill-ae" class="btn ghost">Drill A/E</button>
+            <button id="drill-bd" class="btn ghost">Drill B/D</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <h3>Learning Setup</h3>
+          <div class="controls wrap settings-row">
+            <label class="inline-control">Difficulty
+              <select id="difficulty">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate" selected>Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </label>
+            <label class="inline-control">Theme
+              <select id="theme-select">
+                <option value="dark" selected>Dark</option>
+                <option value="light">Light</option>
+                <option value="high-contrast">High Contrast</option>
+              </select>
+            </label>
+            <label class="inline-control">Performance
+              <select id="performance-select">
+                <option value="high" selected>High Accuracy</option>
+                <option value="balanced">Balanced</option>
+                <option value="fast">Fast</option>
+              </select>
+            </label>
+            <label class="inline-control">Content Set
+              <select id="content-set">
+                <option value="asl-ae" selected>ASL A-E</option>
+                <option value="asl-az">ASL A-Z</option>
+                <option value="numbers">Numbers 0-9</option>
+                <option value="words">Basic words</option>
+              </select>
+            </label>
+            <label class="inline-control">Challenge
+              <select id="challenge-duration">
+                <option value="30" selected>30s</option>
+                <option value="60">60s</option>
+              </select>
+            </label>
+            <label class="inline-control check-control">
+              <input type="checkbox" id="dual-view-toggle" checked>
+              Dual View
+            </label>
+            <label class="inline-control check-control">
+              <input type="checkbox" id="instructor-mode-toggle">
+              Instructor Mode
+            </label>
+          </div>
+        </div>
       </div>
     </section>
 
