@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Language Trainer (ASL)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Sign Language Trainer</h1>
+      <p class="subtitle">Practice real hand signs with live webcam feedback.</p>
+    </header>
+
+    <section class="panel training-layout" id="training-layout">
+      <div class="video-column">
+        <div class="video-wrap">
+          <video id="input-video" playsinline></video>
+          <canvas id="output-canvas"></canvas>
+          <div id="video-reference-strip" class="video-reference-strip"></div>
+        </div>
+      </div>
+      <aside class="target-column" id="target-column">
+        <h3>Target Sign</h3>
+        <img id="target-preview" class="target-preview" alt="Target sign preview">
+      </aside>
+    </section>
+    <section class="panel">
+      <div class="controls wrap">
+        <button id="start-camera" class="btn">Start Camera</button>
+        <button id="stop-camera" class="btn danger">Stop Camera</button>
+        <button id="start-calibration" class="btn ghost">Start Calibration</button>
+        <button id="next-sign" class="btn secondary">Next Letter</button>
+        <button id="learn-mode" class="btn ghost">Learn Mode</button>
+        <button id="quiz-mode" class="btn ghost">Start Quiz</button>
+        <button id="challenge-mode" class="btn ghost">30s Challenge</button>
+        <button id="drill-ae" class="btn ghost">Drill A/E</button>
+        <button id="drill-bd" class="btn ghost">Drill B/D</button>
+      </div>
+      <div class="controls wrap">
+        <label class="inline-control">Difficulty
+          <select id="difficulty">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate" selected>Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </label>
+        <label class="inline-control">Theme
+          <select id="theme-select">
+            <option value="dark" selected>Dark</option>
+            <option value="light">Light</option>
+            <option value="high-contrast">High Contrast</option>
+          </select>
+        </label>
+        <label class="inline-control">Performance
+          <select id="performance-select">
+            <option value="high" selected>High Accuracy</option>
+            <option value="balanced">Balanced</option>
+            <option value="fast">Fast</option>
+          </select>
+        </label>
+        <label class="inline-control">Content Set
+          <select id="content-set">
+            <option value="asl-ae" selected>ASL A-E</option>
+            <option value="asl-az">ASL A-Z</option>
+            <option value="numbers">Numbers 0-9</option>
+            <option value="words">Basic words</option>
+          </select>
+        </label>
+        <label class="inline-control">Challenge
+          <select id="challenge-duration">
+            <option value="30" selected>30s</option>
+            <option value="60">60s</option>
+          </select>
+        </label>
+        <label class="inline-control check-control">
+          <input type="checkbox" id="dual-view-toggle" checked>
+          Dual View
+        </label>
+        <label class="inline-control check-control">
+          <input type="checkbox" id="instructor-mode-toggle">
+          Instructor Mode
+        </label>
+      </div>
+    </section>
+
+    <section class="panel lesson">
+      <h2>Lesson: ASL A-E</h2>
+      <div class="lesson-row">
+        <span class="label">Mode</span>
+        <strong id="mode-label" class="value">Learn</strong>
+      </div>
+      <div class="lesson-row">
+        <span class="label">Quiz timer</span>
+        <strong id="quiz-timer" class="value">--</strong>
+      </div>
+      <div class="lesson-row">
+        <span class="label">Calibration</span>
+        <strong id="calibration-status" class="value">Not calibrated</strong>
+      </div>
+      <div class="lesson-row">
+        <span class="label">Target sign</span>
+        <strong id="target-sign" class="value">A</strong>
+      </div>
+      <div class="lesson-row">
+        <span class="label">Detected sign</span>
+        <strong id="detected-sign" class="value">-</strong>
+      </div>
+      <div class="lesson-row">
+        <span class="label">Accuracy</span>
+        <strong id="accuracy" class="value">0%</strong>
+      </div>
+      <div class="lesson-row">
+        <span class="label">Status</span>
+        <strong id="status" class="value">Click "Start Camera"</strong>
+      </div>
+      <div class="lesson-row">
+        <span class="label">Confusion check</span>
+        <strong id="confusion-tip" class="value">-</strong>
+      </div>
+      <div class="stats-grid">
+        <div><span>Attempts</span><strong id="stat-attempts">0</strong></div>
+        <div><span>Correct</span><strong id="stat-correct">0</strong></div>
+        <div><span>Streak</span><strong id="stat-streak">0</strong></div>
+        <div><span>Best streak</span><strong id="stat-best-streak">0</strong></div>
+        <div><span>Level completions</span><strong id="stat-level-completions">0</strong></div>
+        <div><span>Challenge score</span><strong id="stat-challenge">0</strong></div>
+      </div>
+      <p id="coach-tip" class="coach-tip"></p>
+      <p id="hint" class="hint"></p>
+      <div class="progress-wrap">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <p class="small-note">
+        This is an MVP recognizer for basic static handshapes (A-E), so expect imperfect results and adjust your hand angle.
+      </p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
